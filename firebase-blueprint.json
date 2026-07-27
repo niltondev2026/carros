@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Dados do usuário e status premium.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "isPremium": { "type": "boolean" },
+        "messageCount": { "type": "integer" },
+        "imageCount": { "type": "integer" },
+        "intimacyLevel": { "type": "integer" },
+        "lastMessageReset": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "isPremium", "messageCount", "imageCount", "intimacyLevel"]
+    },
+    "Message": {
+      "title": "Chat Message",
+      "description": "Mensagem enviada no chat.",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "sender": { "type": "string", "enum": ["user", "ai"] },
+        "type": { "type": "string", "enum": ["text", "image"] },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["text", "sender", "type", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Perfis de usuário."
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Histórico de chat do usuário."
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Luvy AI",
+  "description": "Plataforma de chat com IA companheira virtual focada em conexão emocional e conversa envolvente.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"]
+}
